@@ -1,0 +1,24 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "YFC RiseHub (Mobile)",
+      "request": "launch",
+      "type": "dart",
+      "toolArgs": [
+        "--dart-define=SUPABASE_URL=https://iuhxhntufhkilpdpstqc.supabase.co",
+        "--dart-define=SUPABASE_PUBLISHABLE_KEY=sb_publishable_pUi-pbEtJ5qa-AB63dmLEQ_XnrfhPoK"
+      ]
+    },
+    {
+      "name": "YFC RiseHub (Chrome preview)",
+      "request": "launch",
+      "type": "dart",
+      "deviceId": "chrome",
+      "toolArgs": [
+        "--dart-define=SUPABASE_URL=https://iuhxhntufhkilpdpstqc.supabase.co",
+        "--dart-define=SUPABASE_PUBLISHABLE_KEY=sb_publishable_pUi-pbEtJ5qa-AB63dmLEQ_XnrfhPoK"
+      ]
+    }
+  ]
+}

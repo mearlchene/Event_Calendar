@@ -1,0 +1,36 @@
+Test case ID,Feature,Scenario,Actual result,Status
+TC-01,Account,Register with valid details,Requires a live Supabase account and manual UI run; no automated test covers the end-to-end flow,Pending
+TC-02,Account,Register with a password shorter than 6 characters,The validation test passed and the app maps this input to "Use at least 6 characters",Pass
+TC-03,Account,Register with passwords that do not match,The validation test passed and the app maps this input to "Passwords do not match",Pass
+TC-04,Account,Log in with correct details,Requires a live Supabase account and manual UI run; no automated test covers sign-in,Pending
+TC-05,Account,Log in with a wrong password,The implementation maps invalid credentials to "Email or password is incorrect"; end-to-end UI behavior was not run,Pending
+TC-06,Account,Reset a forgotten password,Implementation sends a Supabase reset email; end-to-end delivery and login were not run,Pending
+TC-07,Tasks,Add a task with all details,Implementation and task model coverage exist; end-to-end UI and Supabase persistence were not run,Pending
+TC-08,Tasks,Add a task without a title,The UI has required-title validation; end-to-end behavior was not run,Pending
+TC-09,Tasks,Mark a task as done,Implementation updates task completion; chart and Home updates were not run end to end,Pending
+TC-10,Tasks,Delete a task,Shared delete confirmation is implemented; cancel and confirm behavior was not run,Pending
+TC-11,Tasks,Search for a task that does not exist,The search UI explicitly displays "No tasks found"; end-to-end UI behavior was not run,Pending
+TC-12,Tasks,Filter by category,Category filtering is implemented; end-to-end UI behavior was not run,Pending
+TC-13,Calendar,Select a day that has a task and a holiday,Holiday data and an explicit planned-day calendar view are implemented; end-to-end selection was not run,Pending
+TC-14,Calendar,Select a day with nothing planned,The UI explicitly displays "Nothing planned for this day."; end-to-end selection was not run,Pending
+TC-15,Events,Create an event,Event validation and persistence are implemented; end-to-end UI and Home countdown were not run,Pending
+TC-16,Events,Create an event without a name or date,The form shows validation errors for missing name or date/time; end-to-end UI behavior was not run,Pending
+TC-17,Events,Open an event as a member who is not the organizer,Edit/Delete actions are conditionally shown only for the event owner; end-to-end login behavior was not run,Pending
+TC-18,Registration,Register for a free event,Registration logic marks free events paid and the ticket status is Ready; end-to-end UI behavior was not run,Pending
+TC-19,Registration,Register for a paid event,Ticket logic shows Payment pending and withholds the QR until paid; end-to-end UI behavior was not run,Pending
+TC-20,Registration,Organizer marks a payment as received,Only the event owner can change payment status and the registration is marked paid; end-to-end UI behavior was not run,Pending
+TC-21,Registration,Cancel a registration before check-in,Cancel-registration behavior is implemented and only shown before check-in; end-to-end UI behavior was not run,Pending
+TC-22,Attendance,Scan a valid ticket,The scanner has a Checked in result state and QR attendance display; live camera/manual code behavior was not run,Pending
+TC-23,Attendance,Scan the same ticket twice,The scanner has an Already checked in state and avoids duplicate attendance; live scan behavior was not run,Pending
+TC-24,Attendance,Scan a ticket for another event,The scanner explicitly has a Wrong event state; live scan behavior was not run,Pending
+TC-25,Attendance,Scan an unknown QR code,Automated payload tests passed for malformed and foreign QR values; the app also has an Unknown QR code result state,Pass
+TC-26,Attendance,Scan a ticket whose fee is not paid,The scanner has the Fee-not-paid state and Received payment/check-in action; end-to-end behavior was not run,Pending
+TC-27,Attendance,Add and remove a name manually,Manual add/remove controls and attendee list logic are implemented; end-to-end UI behavior was not run,Pending
+TC-28,Attendance,Save attendance,Save and history flows are implemented; correct count and average were not run end to end,Pending
+TC-29,Attendance,Use the app when the camera is not available,The scanner supports pasted ticket-code check-in; actual no-camera/browser fallback was not run,Pending
+TC-30,Attendance,Export the attendance report,CSV export logic is implemented with quoted CSV fields; spreadsheet paste was not run,Pending
+TC-31,Notifications,Get a reminder for a task,Notification data and unread-item logic are implemented; a timed notification was not run on a device,Pending
+TC-32,Notifications,Mark all notifications as read,Mark-all-read control is implemented and clears unread state; end-to-end UI behavior was not run,Pending
+TC-33,Progress,Change the week on the Progress screen,Previous/next week controls and This week label are implemented; end-to-end UI behavior was not run,Pending
+TC-34,Settings,Turn on dark mode,Automated test passed and verified preference persistence and theme color switching,Pass
+TC-35,Settings,Export and import a backup,Export/import dialogs and backup validation/import logic are implemented; clean-install restore was not run,Pending
