@@ -1,58 +1,109 @@
 # YFC RiseHub
 
-Flutter task planner backed by Supabase Auth and Postgres.
+**A Flutter-Based Task Planner with Supabase Integration**
 
-The calendar shows common Philippine fixed-date and Holy Week holidays.
-Eid holiday dates are not included because they are announced by annual
-proclamation.
+## Overview
 
-## Configure Supabase
+YFC RiseHub is a mobile task planning application developed using Flutter and Supabase. It is designed to help users organize their daily activities, manage responsibilities, and improve their productivity through a simple and user-friendly interface.
 
-1. Create a Supabase project. Supabase provisions its Postgres database with the project.
-2. In the Supabase SQL Editor, run [`supabase/migrations/20261112000000_initial_schema.sql`](supabase/migrations/20261112000000_initial_schema.sql).
-   It creates the profile, task-category, and task tables, indexes, the profile creation trigger, and row-level security policies.
-3. In **Project Settings → API**, copy the Project URL and the **publishable** key. Never use a `service_role`/secret key in a Flutter app.
-4. The current project's URL and publishable key are included as public client defaults, so `flutter run` works without extra arguments. To use a different Supabase project, override them with `--dart-define`. For VS Code development, connect an Android phone with USB debugging enabled or start an Android emulator; select **YFC RiseHub (Mobile)** in **Run and Debug** and press **F5**. The workspace launch config also passes the project values:
+The application allows users to create and manage tasks, organize them using categories, set priorities, and keep track of important schedules. It also features an integrated calendar that displays common Philippine fixed-date holidays and Holy Week holidays, helping users plan their activities around significant dates.
 
-   [`.vscode/launch.json`](.vscode/launch.json)
+YFC RiseHub uses Supabase Authentication for secure account management and PostgreSQL as its database for storing user profiles, task categories, and task records. With its database-backed architecture, users can access their personal tasks through their authenticated accounts while maintaining data privacy through Row-Level Security (RLS).
 
-   The Supabase URL and publishable key are public client configuration. Never put a `service_role`/secret key in a Flutter app. **YFC RiseHub (Chrome preview)** is also available for a browser preview.
-5. In **Authentication → URL Configuration / Providers**, enable email/password and choose whether email confirmation is required. With confirmation enabled, users must confirm their email before signing in.
-   To enable password recovery links on Android and iOS, add
-   `io.supabase.yfcrisehub://reset-callback/` to the project's allowed redirect
-   URLs. On web, allow the deployed app's origin as a redirect URL.
+The project aims to provide a convenient and reliable task management solution that encourages better time management, organization, and productivity.
 
-## Distribute Android APKs through Drive
+## Project Objectives
 
-The Supabase URL and publishable key are compile-time values, so include them in every release build. The Android application ID is `com.yfc.risehub`; keep it unchanged for all future updates.
+YFC RiseHub aims to:
 
-Create a dedicated signing key once. Keep it private and make a secure backup:
+- Provide a simple and accessible platform for managing daily tasks.
+- Help users organize activities through task categories.
+- Allow users to set task priorities and manage deadlines.
+- Provide a calendar for viewing schedules and important Philippine holidays.
+- Implement secure user authentication and personal task storage.
+- Promote effective time management and productivity.
 
-```powershell
-keytool -genkeypair -v -keystore android\app\upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias yfc-risehub
-Copy-Item android\key.properties.example android\key.properties
-```
+## Key Features
 
-Edit `android\key.properties` with the passwords you chose when generating the key. That file and the keystore are ignored by Git. **Do not lose or share the key**: every APK update must use the same application ID and signing key.
+### User Authentication
+- User registration and login using email and password.
+- Secure authentication powered by Supabase Auth.
+- Password recovery functionality.
+- Personalized user profiles.
 
-Build a signed release APK in PowerShell:
+### Task Management
+- Create, view, update, and delete tasks.
+- Organize tasks using categories.
+- Set task priorities and due dates.
+- Manage personal tasks in one centralized application.
 
-```powershell
-flutter build apk --release `
-  --dart-define=SUPABASE_URL=https://YOUR_PROJECT_ID.supabase.co `
-  --dart-define=SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_KEY
-```
+### Calendar
+- Integrated calendar for viewing dates and planning activities.
+- Displays common Philippine fixed-date holidays.
+- Includes Holy Week holidays.
+- Supports better scheduling around important occasions.
 
-The signed APK is written to `build\app\outputs\flutter-apk\app-release.apk`. Upload that APK to Drive and share it with your users. Android may ask each user to allow app installation from the browser or Drive. The APK contains the public Supabase client configuration; RLS protects the database. The Android app includes the Internet permission required for its HTTPS connection to Supabase.
+*Note: Eid holiday dates are not included because they are announced through annual proclamations.*
 
-## Data model and access controls
+### Database and Security
+- PostgreSQL database managed through Supabase.
+- Row-Level Security (RLS) for protecting user data.
+- Users can only access and manage their own tasks and profiles.
+- Database constraints and relationships help maintain data consistency.
 
-- `auth.users` is Supabase Auth's identity store; passwords are never copied into app tables.
-- `profiles.id` is a one-to-one FK to `auth.users.id`. Username is unique without regard to case. Email stays in Auth to avoid duplicated identity data.
-- `task_categories` stores the shared category labels once. `tasks.category_id` references it instead of repeating category text.
-- `tasks.owner_id` references the authenticated user. RLS policies restrict every task read/write to `auth.uid()`, and profile policies restrict access to the caller's own profile.
-- PostgREST parameters are sent as structured values, not assembled SQL. Database constraints also validate required values and priority/date ranges.
+### Android Application
+- Built using Flutter for mobile application development.
+- Supports signed Android APK release builds.
+- Can be distributed to users through Google Drive.
+- Includes the required Internet permission for Supabase connectivity.
 
-The schema separates values by their dependencies (3NF for this app's profile, category, and task data). No client-side database design can promise protection from every attack. Keep RLS enabled, never expose a secret/service-role key, use strong passwords and email confirmation, configure Supabase Auth rate limits, and keep project dependencies and database backups current.
+## Technologies Used
 
-Existing accounts and tasks saved by the old local-only version are not automatically migrated. They remain in that device's local preferences but are not used by the Supabase-backed app; create a new Supabase account to sign in.
+| Technology | Purpose |
+|---|---|
+| Flutter | Mobile application development |
+| Dart | Application programming language |
+| Supabase Auth | User authentication |
+| PostgreSQL | Database management |
+| Supabase | Backend services and database hosting |
+| Row-Level Security | Database access control |
+| Visual Studio Code | Development environment |
+
+## System Architecture
+
+YFC RiseHub follows a client-server architecture.
+
+1. The user interacts with the Flutter application.
+2. Supabase Auth verifies the user's account during authentication.
+3. The application communicates with the Supabase backend through its API.
+4. PostgreSQL stores user profiles, task categories, and task records.
+5. RLS policies enforce user-specific access to database records.
+
+The application uses a Supabase project URL and a publishable key for client-side configuration. Sensitive service-role or secret keys are never included in the Flutter application.
+
+## Database Overview
+
+The database consists of three main application tables:
+
+- **Profiles** – Stores user profile information associated with a Supabase Auth account.
+- **Task Categories** – Stores shared task category labels.
+- **Tasks** – Stores user-created tasks, including their category, priority, due date, and owner.
+
+The database uses relational constraints, foreign keys, indexes, and RLS policies to support data integrity and secure access.
+
+## Project Purpose
+
+YFC RiseHub was developed to provide users with a practical tool for managing their daily responsibilities and schedules. By combining task management, calendar planning, user authentication, and cloud-based data storage, the application offers a centralized platform for organizing activities and maintaining productivity.
+
+The project also demonstrates the integration of Flutter with a backend service, database design, authentication, and access control in a real-world mobile application.
+
+## Future Improvements
+
+Possible future enhancements include:
+
+- Task reminders and notifications.
+- Recurring tasks.
+- Calendar synchronization.
+- Additional calendar events and holiday updates.
+- Enhanced task statistics and productivity tracking.
+- Improved customization and accessibility options.
